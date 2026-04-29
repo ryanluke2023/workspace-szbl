@@ -1,6 +1,43 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import brandLogo from './assets/szbl-logo.png'
+// ─────────────────────────────────────────────────────────────────
+// Inline SVG logo (avoids missing asset in production build)
+// ─────────────────────────────────────────────────────────────────
+const BrandLogo = ({ className }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 40 40"
+    className={className}
+  >
+    <defs>
+      <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#38bdf8" />
+        <stop offset="100%" stopColor="#6366f1" />
+      </linearGradient>
+    </defs>
+    {/* Hexagon */}
+    <polygon
+      points="20,2 36,11 36,29 20,38 4,29 4,11"
+      fill="url(#logoGrad)"
+      opacity="0.15"
+    />
+    <polygon
+      points="20,8 30,14 30,26 20,32 10,26 10,14"
+      fill="url(#logoGrad)"
+    />
+    {/* Network nodes inside */}
+    <circle cx="20" cy="20" r="3" fill="white" opacity="0.9" />
+    <circle cx="12" cy="16" r="1.5" fill="white" opacity="0.6" />
+    <circle cx="28" cy="16" r="1.5" fill="white" opacity="0.6" />
+    <circle cx="12" cy="24" r="1.5" fill="white" opacity="0.6" />
+    <circle cx="28" cy="24" r="1.5" fill="white" opacity="0.6" />
+    {/* Connection lines */}
+    <line x1="20" y1="20" x2="12" y2="16" stroke="white" strokeWidth="0.8" opacity="0.4" />
+    <line x1="20" y1="20" x2="28" y2="16" stroke="white" strokeWidth="0.8" opacity="0.4" />
+    <line x1="20" y1="20" x2="12" y2="24" stroke="white" strokeWidth="0.8" opacity="0.4" />
+    <line x1="20" y1="20" x2="28" y2="24" stroke="white" strokeWidth="0.8" opacity="0.4" />
+  </svg>
+)
 import {
   Activity, ArrowUpRight, BarChart3, Bell, Bot, Briefcase,
   CheckCircle2, ChevronRight, Database, Eye, Flame, Gauge,
@@ -239,11 +276,7 @@ function Nav() {
     <header className="sticky top-0 z-40 backdrop-blur-xl bg-black/60 border-b border-white/5">
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 h-16 flex items-center justify-between">
         <button type="button" onClick={goHome} className="flex items-center gap-3 text-left">
-          <img
-            src={brandLogo}
-            alt="数字部落"
-            className="w-10 h-10 object-contain drop-shadow-[0_0_18px_rgba(56,189,248,0.45)]"
-          />
+          <BrandLogo className="w-10 h-10 object-contain drop-shadow-[0_0_18px_rgba(56,189,248,0.45)]" />
           <div className="leading-tight text-center">
             <div
               className="text-[18px] text-white tracking-[0.18em] pl-[0.18em]"
@@ -1873,7 +1906,7 @@ function Footer() {
       <div className="max-w-[1400px] mx-auto grid lg:grid-cols-[1.4fr_repeat(5,1fr)] gap-8">
         <div>
           <div className="flex items-center gap-3">
-            <img src={brandLogo} alt="数字部落" className="w-9 h-9 object-contain drop-shadow-[0_0_18px_rgba(56,189,248,0.4)]" />
+            <BrandLogo className="w-9 h-9 object-contain drop-shadow-[0_0_18px_rgba(56,189,248,0.4)]" />
             <div
               className="text-white tracking-[0.18em] text-[17px] pl-[0.18em]"
               style={{ fontFamily: '"ZCOOL XiaoWei", "Noto Serif SC", serif', fontWeight: 400 }}
