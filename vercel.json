@@ -32,6 +32,6 @@
   "env": {
     "BACKEND_PORT": "3001",
     "BASE_PATH": "/",
-  Settings → Environment Variables 
+  
   }
 }
