@@ -2,7 +2,6 @@
   "version": 2,
   "buildCommand": "cd frontend && npm install && BACKEND_PORT=3001 BASE_PATH=/ npm run build:client",
   "outputDirectory": "frontend/dist/client",
-  "installCommand": "cd api && npm install",
   "rewrites": [
     {
       "source": "/api/(.*)",
@@ -13,12 +12,6 @@
       "destination": "/index.html"
     }
   ],
-  "functions": {
-    "api/index.js": {
-      "maxDuration": 30,
-      "memory": 256
-    }
-  },
   "headers": [
     {
       "source": "/api/(.*)",
@@ -28,10 +21,5 @@
         { "key": "Access-Control-Allow-Headers", "value": "Content-Type,Authorization" }
       ]
     }
-  ],
-  "env": {
-    "BACKEND_PORT": "3001",
-    "BASE_PATH": "/",
-    "SURF_API_KEY": "sk-surf-e450977a31bc0adfd0d2f227173f3deb3d65f8cb4d998f55805a58932c4a7e14"
-  }
+  ]
 }
