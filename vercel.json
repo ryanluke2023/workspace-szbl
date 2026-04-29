@@ -31,6 +31,7 @@
   ],
   "env": {
     "BACKEND_PORT": "3001",
-    "BASE_PATH": "/"
+    "BASE_PATH": "/",
+    "SURF_API_KEY": "sk-surf-e450977a31bc0adfd0d2f227173f3deb3d65f8cb4d998f55805a58932c4a7e14"
   }
 }
